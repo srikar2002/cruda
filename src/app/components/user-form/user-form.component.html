@@ -1,0 +1,62 @@
+<div class="container">
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Loading user data...</p>
+  </div>
+
+  <div *ngIf="!loading" class="form-container">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{isEditMode ? 'Edit User' : 'Add New User'}}</mat-card-title>
+        <mat-card-subtitle>{{isEditMode ? 'Update user information' : 'Create a new user'}}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter name">
+            <mat-error *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+              {{getErrorMessage('name')}}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="Enter email" type="email">
+            <mat-icon matSuffix *ngIf="userForm.get('email')?.pending" class="validating-icon">
+              <mat-spinner diameter="16"></mat-spinner>
+            </mat-icon>
+            <mat-error *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+              {{getErrorMessage('email')}}
+            </mat-error>
+            <mat-hint *ngIf="userForm.get('email')?.valid && userForm.get('email')?.touched">
+              Email is available
+            </mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Age</mat-label>
+            <input matInput formControlName="age" placeholder="Enter age" type="number">
+            <mat-error *ngIf="userForm.get('age')?.invalid && userForm.get('age')?.touched">
+              {{getErrorMessage('age')}}
+            </mat-error>
+            <mat-hint>Optional</mat-hint>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-button type="button" (click)="onCancel()" [disabled]="submitting">
+              <mat-icon>cancel</mat-icon>
+              Cancel
+            </button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid || submitting">
+              <mat-icon *ngIf="!submitting">{{isEditMode ? 'save' : 'add'}}</mat-icon>
+              <mat-spinner *ngIf="submitting" diameter="20"></mat-spinner>
+              {{isEditMode ? 'Update' : 'Create'}} User
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div> 

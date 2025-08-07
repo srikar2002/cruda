@@ -1,0 +1,91 @@
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.actions {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.no-users {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.no-users mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+.no-users p {
+  color: #666;
+  font-size: 16px;
+}
+
+.user-table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.user-table th {
+  font-weight: 600;
+  color: #333;
+}
+
+.user-table td {
+  padding: 12px 8px;
+}
+
+.user-table .mat-column-actions {
+  width: 150px;
+  text-align: center;
+}
+
+.user-table .mat-column-age {
+  width: 80px;
+}
+
+.user-table .mat-column-email {
+  min-width: 200px;
+}
+
+.user-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .user-table {
+    font-size: 14px;
+  }
+  
+  .user-table .mat-column-email {
+    min-width: 150px;
+  }
+} 

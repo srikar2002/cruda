@@ -1,0 +1,22 @@
+mat-card {
+  min-width: 380px;
+  min-height: 180px;
+  padding: 16px 24px;
+}
+
+mat-card-content {
+  margin: 16px 0;
+  padding-bottom: 8px;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 0 0 0;
+}
+
+mat-card-actions button {
+  margin-left: 0;
+  min-width: 90px;
+} 
